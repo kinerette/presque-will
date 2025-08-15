@@ -8,6 +8,7 @@ import Prestations from '@/components/Prestations';
 import Instagram from '@/components/Instagram';
 import About from '@/components/About';
 import Reviews from '@/components/Reviews';
+import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import ClientAnimations from '@/components/ClientAnimations';
 import SiteLoader from '@/components/SiteLoader';
@@ -39,6 +40,7 @@ export default function SiteContent() {
         <Instagram />
         <Reviews />
         <About />
+        <FAQ />
         <Footer />
         <ClientAnimations />
       </div>

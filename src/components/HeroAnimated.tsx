@@ -297,6 +297,13 @@ export default function HeroAnimated() {
             {/* Bouton GAUCHE - Suit WILL */}
             <button 
               ref={btnLeftRef}
+              onClick={(e) => {
+                e.preventDefault();
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                  contactSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
               className="luxury-btn luxury-btn-primary group"
               style={{ 
                 transition: 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
@@ -310,6 +317,13 @@ export default function HeroAnimated() {
             {/* Bouton DROITE - Suit CUTS */}
             <button 
               ref={btnRightRef}
+              onClick={(e) => {
+                e.preventDefault();
+                const servicesSection = document.getElementById('services');
+                if (servicesSection) {
+                  servicesSection.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
               className="luxury-btn luxury-btn-secondary"
               style={{ 
                 transition: 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
@@ -384,6 +398,14 @@ export default function HeroAnimated() {
           </div>
         </div>
       </div>
+      
+      {/* Transition dégradé vers la section suivante */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-32 z-30"
+        style={{
+          background: `linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 50%, #000000 100%)`
+        }}
+      />
       
     </section>
   );

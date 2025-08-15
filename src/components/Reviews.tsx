@@ -12,22 +12,13 @@ export default function Reviews() {
   useEffect(() => {
     if (!isClient) return;
     
-    // Attendre que le div soit dans le DOM avant de charger le script
+    // Charger le script Elfsight
     const timer = setTimeout(() => {
-      const existingScript = document.querySelector('script[src="https://grwapi.net/widget.min.js"]');
+      const existingScript = document.querySelector('script[src="https://elfsightcdn.com/platform.js"]');
       if (!existingScript) {
         const script = document.createElement('script');
-        script.src = 'https://grwapi.net/widget.min.js';
+        script.src = 'https://elfsightcdn.com/platform.js';
         script.async = true;
-        script.onload = () => {
-          console.log('Widget script loaded');
-          // Forcer le rechargement du widget après un délai
-          setTimeout(() => {
-            if (window.GRW) {
-              window.GRW.init();
-            }
-          }, 100);
-        };
         document.head.appendChild(script);
       }
     }, 500);
@@ -36,18 +27,7 @@ export default function Reviews() {
   }, [isClient]);
 
   return (
-    <section className="w-full py-20 texture-grain relative overflow-hidden">
-      {/* Background avec dégradé */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `
-            radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-            radial-gradient(circle at 70% 80%, rgba(184, 147, 51, 0.06) 0%, transparent 50%),
-            linear-gradient(135deg, var(--deep-black) 0%, var(--rich-black) 50%, var(--wood-dark) 100%)
-          `,
-        }}
-      />
+    <section className="w-full py-20 bg-black">
 
       <div className="container mx-auto px-6 relative z-10">
         {/* En-tête de section */}
@@ -93,15 +73,12 @@ export default function Reviews() {
           </div>
         </div>
 
-        {/* Widget d'avis Google Reviews */}
+        {/* Elfsight Google Reviews | Untitled Google Reviews */}
         <div className="flex justify-center">
           {isClient && (
-            <div
-              className="review-widget_net"
-              data-uuid="9fa3938b-f9e0-414a-afd1-e9f739fbf457"
-              data-template="2"
-              data-lang="fr"
-              data-theme="light"
+            <div 
+              className="elfsight-app-da69eaeb-428f-490f-ad15-30c8e7ed88ad" 
+              data-elfsight-app-lazy
               style={{ minHeight: '200px', width: '100%', maxWidth: '800px' }}
             />
           )}
