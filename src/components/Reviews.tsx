@@ -1,23 +1,39 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Reviews() {
-  useEffect(() => {
-    // Charger le script du widget d'avis
-    const script = document.createElement('script');
-    script.src = 'https://grwapi.net/widget.min.js';
-    script.async = true;
-    document.head.appendChild(script);
+  const [isClient, setIsClient] = useState(false);
 
-    return () => {
-      // Nettoyer le script au démontage du composant
-      const existingScript = document.querySelector('script[src="https://grwapi.net/widget.min.js"]');
-      if (existingScript) {
-        existingScript.remove();
-      }
-    };
+  useEffect(() => {
+    setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (!isClient) return;
+    
+    // Attendre que le div soit dans le DOM avant de charger le script
+    const timer = setTimeout(() => {
+      const existingScript = document.querySelector('script[src="https://grwapi.net/widget.min.js"]');
+      if (!existingScript) {
+        const script = document.createElement('script');
+        script.src = 'https://grwapi.net/widget.min.js';
+        script.async = true;
+        script.onload = () => {
+          console.log('Widget script loaded');
+          // Forcer le rechargement du widget après un délai
+          setTimeout(() => {
+            if (window.GRW) {
+              window.GRW.init();
+            }
+          }, 100);
+        };
+        document.head.appendChild(script);
+      }
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [isClient]);
 
   return (
     <section className="w-full py-20 texture-grain relative overflow-hidden">
@@ -77,15 +93,33 @@ export default function Reviews() {
           </div>
         </div>
 
-        {/* Widget d'avis */}
+        {/* Widget d'avis Google Reviews */}
         <div className="flex justify-center">
-          <div
-            className="review-widget_net"
-            data-uuid="9fa3938b-f9e0-414a-afd1-e9f739fbf457"
-            data-template="2"
-            data-lang="fr"
-            data-theme="light"
-          />
+          {isClient && (
+            <div
+              className="review-widget_net"
+              data-uuid="9fa3938b-f9e0-414a-afd1-e9f739fbf457"
+              data-template="2"
+              data-lang="fr"
+              data-theme="light"
+              style={{ minHeight: '200px', width: '100%', maxWidth: '800px' }}
+            />
+          )}
+        </div>
+        
+        {/* Fallback si le widget ne charge pas */}
+        <div className="text-center mt-8">
+          <p className="text-white/60 text-sm">
+            Vous pouvez aussi consulter nos avis sur{' '}
+            <a 
+              href="https://www.google.com/maps" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-yellow-600 hover:text-yellow-500 underline"
+            >
+              Google Maps
+            </a>
+          </p>
         </div>
       </div>
     </section>

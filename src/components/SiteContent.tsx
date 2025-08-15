@@ -5,7 +5,6 @@ import Header from '@/components/Header';
 import HeroAnimated from '@/components/HeroAnimated';
 import Contact from '@/components/Contact';
 import Prestations from '@/components/Prestations';
-import Realisations from '@/components/Realisations';
 import Instagram from '@/components/Instagram';
 import About from '@/components/About';
 import Reviews from '@/components/Reviews';
@@ -36,7 +35,6 @@ export default function SiteContent() {
         <Header />
         <HeroAnimated />
         <Prestations />
-        <Realisations />
         <Contact />
         <Instagram />
         <Reviews />

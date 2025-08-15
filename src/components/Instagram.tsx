@@ -7,8 +7,8 @@ export default function Instagram() {
       style={{ background: 'linear-gradient(to bottom, #1a1a1a, #111111)' }}
     >
       <div className="container mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 text-white">
-          <span className="border-b-2 border-yellow-600 pb-2">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-10 text-white px-4">
+          <span className="border-b-2 border-yellow-600 pb-2 inline-block">
             SUIVEZ-NOUS SUR INSTAGRAM
           </span>
         </h2>
